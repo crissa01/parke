@@ -4,17 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Parke52 | La experiencia inteligente para parques de diversiones</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <!-- Fuente cuadrada para títulos -->
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         :root {
-            --bg-light: #ffffff;
-            --bg-alt: #f4f4f4;
-            --brand-red: #E31E24;
-            --text-main: #1a1a1a;
-            --header-dark: #000000;
-            --card-white: #ffffff;
+            --negro: #000000;
+            --rojo-racing: #E31E24;
+            --blanco: #FFFFFF;
+            --gris-card: #1a1a1a;
+            --bg-odd: #000000;
+            --bg-even: #666666;
         }
 
         * {
@@ -23,440 +22,342 @@
             box-sizing: border-box;
         }
 
-        html, body {
-            overflow-x: hidden;
-            width: 100%;
-        }
-
         html {
-            scroll-behavior: smooth;
+            scroll-behavior: smooth; /* fallback, pero usaremos JS para offset */
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-light);
-            color: var(--text-main);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--negro);
+            color: var(--blanco);
+            overflow-x: hidden;
             line-height: 1.5;
         }
 
-        /* Títulos con tipografía cuadrada y mayúsculas */
-        h1, h2, h3, .section-title, .btn-primary, .btn-secondary, .nav-links a, .badge-icon p, .brand-text {
+        h1, h2, h3, .section-title, .btn-primary, .btn-secondary, .nav-links a, .badge-icon p, .card-value h3, .tech-card h3, .step h3, .carousel-card h3, .brand-text, .adaptable-title-col h2, .footer-quote {
             font-family: 'Oswald', 'Impact', 'Haettenschweiler', 'Arial Black', sans-serif;
             font-weight: 600;
-            letter-spacing: 0.03em;
             text-transform: uppercase;
+            letter-spacing: 0.03em;
         }
 
-        .hero-sub, .section-sub, .card-value p, .tech-card p, .step p, .footer p, .footer-links-col a, .badge-type {
-            font-family: 'Inter', sans-serif;
-            font-weight: 400;
-            letter-spacing: normal;
-            text-transform: none;
+        .parke-white {
+            color: var(--blanco);
+            font-weight: bold;
+        }
+        .number-red {
+            color: var(--rojo-racing);
+            font-weight: bold;
         }
 
-        .brand-text .number {
-            color: var(--brand-red);
-        }
-
-        [id] {
-            scroll-margin-top: 85px;
-        }
-
-        /* Header: enlaces a la derecha */
+        /* HEADER: SIEMPRE VISIBLE, ESTÁTICO EN LA PARTE SUPERIOR */
         .header {
-            position: fixed;
+            position: sticky;
             top: 0;
-            left: 0;
-            width: 100%;
-            background-color: var(--header-dark);
             z-index: 1000;
-            padding: 0.9rem 2rem;
-            border-bottom: 4px solid var(--brand-red);
-            transition: transform 0.3s ease-in-out;
-            transform: translateY(0);
+            background: rgba(0,0,0,0.95);
+            border-bottom: 3px solid var(--rojo-racing);
+            padding: 15px 5%;
+            transition: none;
         }
-
-        .header-hidden {
-            transform: translateY(-100%);
-        }
-
         .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             max-width: 1300px;
             margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
             flex-wrap: wrap;
-        }
-
-        .logo-link {
-            display: inline-block;
-            text-decoration: none;
-            line-height: 0;
         }
         .logo-link img {
             height: 45px;
             width: auto;
             vertical-align: middle;
         }
-
         .nav-links {
             display: flex;
-            gap: 1.8rem;
-            align-items: center;
+            gap: 2rem;
             flex-wrap: wrap;
         }
-
         .nav-links a {
-            color: #EFF3F8;
+            color: var(--blanco);
             text-decoration: none;
             font-weight: 600;
-            font-size: 1rem;
+            font-size: 0.9rem;
             transition: color 0.2s;
         }
-
         .nav-links a:hover {
-            color: var(--brand-red);
+            color: var(--rojo-racing);
         }
 
-        .main-content {
-            padding-top: 85px;
-        }
-
-        section {
-            padding: 5rem 2rem;
-            position: relative;
-            overflow: visible;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 2;
-            width: 100%;
-        }
-
-        .section-img-deco {
-            position: absolute;
-            width: 280px;
-            height: 220px;
-            pointer-events: none;
-            z-index: 0;
-            opacity: 0.4;
-        }
-
-        .section-img-deco img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .hero {
-            background: linear-gradient(145deg, #ffffff 0%, #ececec 100%);
-            text-align: left;
-            margin-top: -85px;
-            padding-top: calc(5rem + 85px);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-grid {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 3rem;
-        }
-
-        .hero-left {
-            flex: 1.2;
-        }
-
-        .hero-right {
-            flex: 0.9;
-        }
-
-        /* Imagen con bordes cuadrados y borde gris */
-        .hero-right img {
-            width: 100%;
-            height: auto;
-            border-radius: 0;
-            border: 1px solid #cccccc;
-            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.2);
-            transition: transform 0.3s ease;
-        }
-
-        .hero-right img:hover {
-            transform: scale(1.02);
-        }
-
-        .hero-text {
-            max-width: 100%;
-        }
-
-        .btn-group {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            justify-content: flex-start;
-            margin-top: 2.5rem;
-        }
-
-        /* Botones estilo racing */
+        /* BOTONES */
         .btn-primary, .btn-secondary {
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            padding: 0.9rem 1.8rem;
-            font-weight: 700;
-            font-family: 'Oswald', 'Impact', sans-serif;
-            text-transform: uppercase;
+            padding: 14px 35px;
+            font-weight: bold;
             text-decoration: none;
-            transition: all 0.25s ease;
+            transition: 0.3s ease;
             cursor: pointer;
             border: none;
             font-size: 1rem;
             clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
         }
         .btn-primary {
-            background-color: var(--brand-red);
-            color: white;
-            box-shadow: 0 4px 12px rgba(227, 30, 36, 0.3);
+            background-color: var(--rojo-racing);
+            color: var(--blanco);
         }
         .btn-primary:hover {
-            background-color: #c01a20;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 18px rgba(227, 30, 36, 0.4);
+            transform: scale(1.05);
+            background-color: #ff2e35;
         }
         .btn-secondary {
             background: transparent;
-            border: 2px solid var(--brand-red);
-            color: var(--brand-red);
+            border: 2px solid var(--rojo-racing);
+            color: var(--rojo-racing);
+            clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
         }
         .btn-secondary:hover {
-            background: rgba(227, 30, 36, 0.1);
-            transform: translateY(-2px);
+            background: rgba(227,30,36,0.2);
+            transform: scale(1.05);
+            color: var(--blanco);
         }
 
-        .hero-visual {
+        /* HERO */
+        .hero {
+            background: radial-gradient(circle at 20% 30%, #0a0a0a, #000000);
+            padding: 100px 5% 80px;
+            position: relative;
+        }
+        .hero-grid {
             display: flex;
             flex-wrap: wrap;
-            justify-content: center;
-            gap: 1.2rem;
-            margin-top: 2rem;
+            align-items: center;
+            gap: 3rem;
+            max-width: 1300px;
+            margin: 0 auto;
         }
-
-        /* Tarjetas de la sección hero (badge-icon) con borde inferior rojo */
-        .badge-icon {
-            background: white;
+        .hero-left {
+            flex: 1.2;
+        }
+        .hero-right {
+            flex: 0.9;
+        }
+        /* ANIMACIÓN EN IMAGEN DEL HÉROE */
+        .hero-right img {
+            width: 100%;
             border-radius: 0;
-            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
-            padding: 0.8rem 1rem;
-            text-align: center;
-            width: 110px;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-            border: 1px solid #e0e0e0;
-            border-bottom: 3px solid var(--brand-red);
-            clip-path: polygon(8% 0%, 100% 0%, 92% 100%, 0% 100%);
+            border: 1px solid var(--rojo-racing);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+            transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1), filter 0.3s ease, box-shadow 0.3s ease;
+            will-change: transform;
         }
-        .badge-icon:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.2);
+        .hero-right img:hover {
+            transform: scale(1.02) translateY(-6px);
+            filter: brightness(1.08) contrast(1.02);
+            box-shadow: 0 22px 40px rgba(227,30,36,0.25);
+            border-color: var(--rojo-racing);
         }
-
-        .badge-icon i {
-            font-size: 2.2rem;
-            color: var(--brand-red);
-            margin-bottom: 0.5rem;
-        }
-
-        .badge-icon p {
-            font-size: 0.7rem;
-            font-weight: 600;
-            margin-top: 0.3rem;
-            color: #1F2A3E;
-        }
-
         .hero h1 {
-            font-size: 3.2rem;
+            font-size: 3rem;
             font-weight: 700;
             line-height: 1.2;
-            margin-bottom: 1.5rem;
-            color: var(--text-main);
+            margin-bottom: 1.2rem;
         }
-
         .hero-title-img {
-            max-width: 280px;
+            max-width: 260px;
             height: auto;
             display: inline-block;
-            vertical-align: middle;
         }
-
         .hero-sub-container {
             display: flex;
-            align-items: flex-start;
-            gap: 0.75rem;
-            margin-bottom: 2rem;
+            gap: 1rem;
+            margin: 1.5rem 0;
         }
         .hero-sub-bar {
-            width: 4px;
-            background-color: var(--brand-red);
-            align-self: stretch;
+            width: 5px;
+            background-color: var(--rojo-racing);
             border-radius: 0;
         }
         .hero-sub-text {
-            font-size: 1.3rem;
-            font-weight: 500;
-            color: #2C3E50;
+            font-size: 1.2rem;
+            color: #dddddd;
             line-height: 1.4;
-            max-width: 750px;
-            margin: 0;
+            max-width: 650px;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            text-transform: none;
+        }
+        .btn-group {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        .hero-visual {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .badge-icon {
+            background: var(--gris-card);
+            border-left: 4px solid var(--rojo-racing);
+            padding: 0.7rem 1rem;
+            text-align: center;
+            width: 100px;
+            transition: transform 0.25s ease, background 0.2s;
+        }
+        .badge-icon:hover {
+            transform: translateY(-4px);
+            background: #222;
+        }
+        .badge-icon i {
+            font-size: 2rem;
+            color: var(--rojo-racing);
+            margin-bottom: 0.4rem;
+        }
+        .badge-icon p {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #ccc;
         }
 
+        /* DIVISOR */
+        .checker-divider {
+            height: 12px;
+            background-image: 
+                linear-gradient(45deg, #222 25%, transparent 25%),
+                linear-gradient(-45deg, #222 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #222 75%),
+                linear-gradient(-45deg, transparent 75%, #222 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+            background-color: #000;
+        }
+
+        /* SECCIONES */
+        main > section {
+            padding: 70px 5%;
+            position: relative;
+            transition: background 0.2s;
+        }
+        main > section:nth-child(odd) {
+            background: var(--bg-odd);
+        }
+        main > section:nth-child(even) {
+            background: var(--bg-even);
+        }
+        .hero {
+            background: radial-gradient(circle at 20% 30%, #0a0a0a, #000000);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
         .title-wrapper {
             text-align: center;
-            margin-bottom: 1.5rem;
+            margin-bottom: 2rem;
         }
-
-        /* Títulos: solo barra lateral izquierda, sin subrayado */
         .section-title {
             font-size: 2.5rem;
-            font-weight: 600;
-            letter-spacing: 0.04em;
-            color: var(--text-main);
+            font-weight: 700;
+            letter-spacing: 0.02em;
             display: inline-block;
-            text-align: left;
-            margin-bottom: 0.5rem;
-            position: relative;
-            border-left: 6px solid var(--brand-red);
+            border-left: 6px solid var(--rojo-racing);
             padding-left: 20px;
+            margin-bottom: 0.5rem;
         }
-        .section-title::after {
-            display: none;
-        }
-
         .section-sub {
             text-align: center;
             max-width: 700px;
-            margin: 0 auto 2.5rem auto;
-            font-size: 1.15rem;
-            color: #000000;
-            line-height: 1.5;
+            margin: 0 auto 2rem auto;
+            font-size: 1.1rem;
+            color: #ccc;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            text-transform: none;
         }
 
-        .dark-text {
-            color: #1E2F3F;
+        /* CARDS - ANIMACIONES GLOBALES */
+        .card-value, .tech-card, .step, .carousel-card {
+            background: var(--gris-card);
+            border-left: 5px solid var(--rojo-racing);
+            padding: 1.8rem;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            height: 100%;
+            will-change: transform;
         }
-
-        /* Tarjetas generales con borde izquierdo rojo (excepto steps que se modifica) */
-        .card-value, .module-card, .carousel-card, .tech-card, .highlight-item {
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-            border: 1px solid #d0d0d0;
-            border-left: 5px solid var(--brand-red);
-            box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.15);
-            border-radius: 0;
+        .card-value:hover, .tech-card:hover, .step:hover, .carousel-card:hover {
+            background: #252525;
+            transform: translateY(-7px);
+            box-shadow: 0 12px 25px rgba(227,30,36,0.2);
+            border-left-width: 6px;
         }
-        .card-value:hover, .module-card:hover, .carousel-card:hover, .tech-card:hover, .highlight-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.2);
-        }
-
-        .grid-4, .grid-6, .grid-benefits {
+        .grid-4, .grid-benefits {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 2rem;
         }
-
-        .card-value {
-            background: var(--card-white);
-            border-radius: 0;
-            padding: 1.8rem;
-            text-align: center;
-        }
-
-        .card-value i {
+        .card-value i, .tech-card i {
             font-size: 2.4rem;
-            color: var(--brand-red);
+            color: var(--rojo-racing);
             margin-bottom: 1rem;
         }
-
-        .card-value h3 {
+        .card-value h3, .tech-card h3 {
             font-size: 1.5rem;
             margin-bottom: 0.6rem;
         }
-
-        .card-value p {
-            color: #4f5f6f;
+        .card-value p, .tech-card p {
+            color: #bbbbbb;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            text-transform: none;
         }
 
-        .carousel-card {
-            background: var(--card-white);
-            border-radius: 0;
-            padding: 2.8rem 2.5rem;
-            text-align: center;
-            width: 100%;
-            max-width: 700px;
-            min-width: 550px;
-            margin: 0 auto;
-        }
-        .carousel-card i {
-            font-size: 3.2rem;
-            background: #FFF0F3;
-            padding: 1rem;
-            border-radius: 0;
-            color: var(--brand-red);
-            margin-bottom: 1.2rem;
-            display: inline-block;
-        }
-        .carousel-card h3 {
-            font-size: 1.6rem;
-            margin-bottom: 1rem;
-            white-space: nowrap;
-            overflow-x: auto;
-            overflow-y: hidden;
-            padding-bottom: 0.25rem;
-        }
-        .carousel-card p {
-            color: #4f5f6f;
-            line-height: 1.5;
-            font-size: 1rem;
-        }
-
-        @media (max-width: 700px) {
-            .carousel-card {
-                min-width: 280px;
-                padding: 1.8rem;
-            }
-            .carousel-card h3 {
-                white-space: normal;
-                font-size: 1.3rem;
-            }
-        }
-
+        /* CARRUSEL */
         .carousel-container {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 1rem;
             flex-wrap: wrap;
-            margin-top: 2rem;
+        }
+        .carousel-card {
+            max-width: 700px;
+            min-width: 320px;
+            text-align: center;
+            background: var(--gris-card);
+            border-left: 5px solid var(--rojo-racing);
+            padding: 2rem;
+            border-radius: 0;
+        }
+        .carousel-card i {
+            font-size: 3rem;
+            color: var(--rojo-racing);
+            margin-bottom: 1rem;
+        }
+        .carousel-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+        .carousel-card p {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            text-transform: none;
+            color: #ccc;
+            margin-top: 0.5rem;
         }
         .carousel-btn {
-            background: var(--brand-red);
+            background: var(--rojo-racing);
             border: none;
             width: 50px;
             height: 50px;
             color: white;
             font-size: 1.5rem;
             cursor: pointer;
-            transition: all 0.2s;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
             clip-path: polygon(15% 0%, 100% 0%, 85% 100%, 0% 100%);
+            transition: 0.2s;
         }
         .carousel-btn:hover {
-            background: #c01a20;
+            background: #ff2e35;
             transform: scale(1.05);
         }
         .carousel-dots {
@@ -468,15 +369,14 @@
         .dot {
             width: 12px;
             height: 12px;
-            background-color: #FFB6C1;
-            cursor: pointer;
-            transition: 0.2s;
-            clip-path: polygon(20% 0%, 100% 0%, 80% 100%, 0% 100%);
+            background: #4a4a4a;
             border-radius: 0;
+            clip-path: polygon(20% 0%, 100% 0%, 80% 100%, 0% 100%);
+            cursor: pointer;
         }
         .dot.active {
-            background-color: var(--brand-red);
-            width: 24px;
+            background: var(--rojo-racing);
+            width: 28px;
         }
 
         .tech-grid {
@@ -484,7 +384,6 @@
             flex-wrap: wrap;
             gap: 2rem;
             justify-content: center;
-            margin-top: 2rem;
         }
         .tech-col {
             flex: 1;
@@ -493,111 +392,64 @@
             flex-direction: column;
             gap: 1.5rem;
         }
-        .tech-card {
-            background: var(--card-white);
-            border-radius: 0;
-            padding: 1.5rem;
-            text-align: center;
-        }
-        .tech-card i {
-            font-size: 2.2rem;
-            color: var(--brand-red);
-            margin-bottom: 0.8rem;
-        }
-        .tech-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-        }
-        .tech-card p {
-            color: #4f5f6f;
-            font-size: 0.9rem;
-        }
 
-        /* Sección "Así se vive Parke52": tarjetas con borde superior rojo, sin borde izquierdo */
+        /* PASOS */
         .steps {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            gap: 1rem;
+            gap: 1.2rem;
             margin: 2rem 0;
         }
         .step {
-            background: var(--card-white);
-            border-radius: 0;
-            padding: 1.5rem 1rem;
             text-align: center;
-            border: 1px solid #d0d0d0;
-            border-top: 5px solid var(--brand-red);
-            border-left: none;
+            padding: 1.5rem 1rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            height: 100%;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-            box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.15);
-        }
-        .step:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.2);
+            border-left: 5px solid var(--rojo-racing);
         }
         .step-num {
-            font-size: 2rem;
+            font-size: 2.2rem;
             font-weight: 800;
-            color: var(--brand-red);
-            margin-bottom: 0.5rem;
+            color: var(--rojo-racing);
+            font-family: 'Oswald', Impact, sans-serif;
         }
         .step h3 {
             font-size: 1.2rem;
-            margin: 0.5rem 0 0.25rem;
+            margin: 0.5rem 0;
         }
         .step p {
-            font-size: 0.9rem;
-            color: #4f5f6f;
+            font-size: 0.85rem;
+            color: #bbb;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            text-transform: none;
             margin-bottom: 0.75rem;
         }
         .step i {
             font-size: 1.8rem;
-            color: var(--brand-red);
+            color: var(--rojo-racing);
             margin-top: 0.5rem;
-            margin-bottom: 0;
         }
 
-        @media (max-width: 900px) {
-            .steps {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-        @media (max-width: 600px) {
-            .steps {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-        @media (max-width: 400px) {
-            .steps {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Sección adaptable: título con barra lateral izquierda, badges con borde inferior rojo */
-        .adaptable-wrapper {
+        /* ADAPTABLE DOS COLUMNAS */
+        .adaptable-two-columns {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
             gap: 2rem;
         }
-        .adaptable-title {
+        .adaptable-title-col {
             flex: 1;
             text-align: left;
         }
-        .adaptable-title h2 {
-            font-size: 2.2rem;
-            font-weight: 700;
-            color: var(--text-main);
-            margin: 0;
-            border-left: 6px solid var(--brand-red);
+        .adaptable-title-col h2 {
+            font-size: 1.8rem;
+            border-left: 6px solid var(--rojo-racing);
             padding-left: 20px;
+            margin: 0;
         }
-        .adaptable-badges {
+        .adaptable-badges-col {
             flex: 1.5;
             display: flex;
             justify-content: flex-end;
@@ -605,134 +457,171 @@
         .badge-list {
             display: flex;
             flex-wrap: wrap;
-            justify-content: flex-end;
             gap: 1rem;
-            margin: 0;
+            justify-content: flex-end;
         }
         .badge-type {
-            background: #ffffff;
+            background: var(--gris-card);
             padding: 0.6rem 1.4rem;
-            font-weight: 500;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-family: 'Inter', sans-serif;
-            color: #333;
-            border-bottom: 3px solid var(--brand-red);
-            border-left: none;
-            border-top: 1px solid #ddd;
-            border-right: 1px solid #ddd;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: bold;
+            color: #ddd;
+            border-left: 3px solid var(--rojo-racing);
+            font-size: 0.85rem;
+            font-family: 'Oswald', Impact, sans-serif;
+            transition: all 0.25s ease-in-out;
+            cursor: default;
+            will-change: transform;
         }
         .badge-type:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            transform: translateY(-4px) scale(1.02);
+            background: var(--rojo-racing);
+            color: white;
+            border-left-color: white;
+            box-shadow: 0 5px 12px rgba(227,30,36,0.4);
         }
 
+        /* FOOTER */
         .footer {
-            background: var(--header-dark);
-            color: #C7D0D9;
-            padding: 3rem 2rem 1.5rem;
+            background: #000000;
+            border-top: 4px solid var(--rojo-racing);
+            padding: 3rem 5% 1.5rem;
         }
         .footer-grid {
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
             gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
         }
         .footer-links-columns {
             display: flex;
             gap: 3rem;
         }
-        .footer-links-col {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-        /* Enlaces del footer en mayúsculas */
         .footer-links-col a {
-            color: #C7D0D9;
+            color: #ccc;
             text-decoration: none;
-            transition: color 0.2s;
-            font-family: 'Inter', sans-serif;
+            display: block;
+            margin-bottom: 0.5rem;
             font-weight: 500;
-            text-transform: uppercase;
+            font-family: 'Segoe UI', Roboto, sans-serif;
         }
         .footer-links-col a:hover {
-            color: var(--brand-red);
+            color: var(--rojo-racing);
         }
         .footer-contact p {
             margin-bottom: 0.8rem;
-            line-height: 1.5;
-            font-family: 'Inter', sans-serif;
+            color: #ccc;
+            font-family: 'Segoe UI', Roboto, sans-serif;
         }
         .footer-contact i {
-            margin-right: 0.5rem;
-            width: 1.4rem;
+            color: var(--rojo-racing);
+            margin-right: 8px;
         }
-        .footer-quote {
-            margin-top: 1rem;
-            font-size: 1rem;
+        hr {
+            border-color: #2a2a2a;
+            margin: 2rem 0 1rem;
         }
-        
+
+        /* ===== RESPONSIVE MÓVIL ===== */
         @media (max-width: 768px) {
-            .nav-links {
-                gap: 1rem;
-                flex-wrap: wrap;
+            body {
+                overflow-x: hidden;
             }
-            .hero h1 {
-                font-size: 2.3rem;
-            }
-            .hero-title-img {
-                max-width: 220px;
-            }
-            .section-title {
-                font-size: 2rem;
-            }
-            .header {
-                padding: 0.7rem 1rem;
-            }
-            section {
-                padding: 3rem 1rem;
+            .container {
+                width: 100%;
+                padding: 0 1rem;
             }
             .nav-container {
                 flex-direction: column;
                 align-items: center;
-                gap: 0.8rem;
+                gap: 1.2rem;
+            }
+            .logo-link {
+                margin-bottom: 0.3rem;
             }
             .nav-links {
+                justify-content: center;
+                gap: 1.2rem;
                 width: 100%;
+                flex-wrap: wrap;
+            }
+            .hero-grid {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-left {
+                width: 100%;
+                text-align: center;
+            }
+            .hero-right {
+                width: 100%;
+                display: flex;
                 justify-content: center;
             }
-            .logo-link img {
-                height: 35px;
+            .hero-right img {
+                max-width: 90%;
+                margin: 0 auto;
+            }
+            .hero-visual {
+                justify-content: center;
+            }
+            .hero-sub-container {
+                justify-content: center;
             }
             .hero-sub-text {
-                font-size: 1.1rem;
+                text-align: left;
+                margin: 0 auto;
             }
-            .badge-icon {
-                width: 100px;
-                padding: 0.8rem;
+            .btn-group {
+                justify-content: center;
             }
-            .tech-grid {
+            .grid-4, .grid-benefits, .tech-grid {
+                grid-template-columns: 1fr;
+                justify-items: center;
+            }
+            .card-value, .tech-card, .step {
+                width: 100%;
+                max-width: 350px;
+                margin: 0 auto;
+            }
+            .carousel-container {
                 flex-direction: column;
+                align-items: center;
             }
-            .adaptable-wrapper {
+            .carousel-card {
+                min-width: 280px;
+                width: 100%;
+                margin: 0 auto;
+            }
+            .carousel-btn {
+                margin: 0.5rem;
+            }
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+                justify-items: center;
+            }
+            .step {
+                width: 100%;
+                max-width: 280px;
+            }
+            .adaptable-two-columns {
                 flex-direction: column;
                 text-align: center;
             }
-            .adaptable-title {
+            .adaptable-title-col {
                 text-align: center;
             }
-            .adaptable-title h2 {
+            .adaptable-title-col h2 {
                 border-left: none;
-                border-top: 4px solid var(--brand-red);
+                border-top: 4px solid var(--rojo-racing);
                 padding-left: 0;
                 padding-top: 15px;
             }
-            .adaptable-badges {
+            .adaptable-badges-col {
                 justify-content: center;
+                width: 100%;
             }
             .badge-list {
                 justify-content: center;
@@ -744,30 +633,46 @@
             }
             .footer-links-columns {
                 justify-content: center;
+                flex-wrap: wrap;
+                gap: 1.5rem;
             }
-            .main-content {
-                padding-top: 130px;
+            .section-title {
+                font-size: 1.8rem;
+                border-left: 4px solid var(--rojo-racing);
+                padding-left: 12px;
             }
-            [id] {
-                scroll-margin-top: 130px;
+            .hero h1 {
+                font-size: 1.8rem;
             }
-            .hero {
-                margin-top: -130px;
-                padding-top: calc(5rem + 130px);
+            .hero-title-img {
+                max-width: 180px;
             }
-            .hero-grid {
-                flex-direction: column;
+            .badge-icon {
+                width: 90px;
             }
-            .hero-right {
-                margin-top: 1.5rem;
+            .btn-primary, .btn-secondary {
+                padding: 10px 20px;
+                font-size: 0.9rem;
             }
-            .section-img-deco {
-                width: 120px;
-                height: 100px;
-                opacity: 0.3;
+            .card-value, .tech-card {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .tech-col {
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .steps {
+                grid-template-columns: 1fr;
+            }
+            .step {
+                max-width: 300px;
             }
         }
     </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
     <header class="header" id="main-header">
@@ -776,24 +681,25 @@
                 <img src="logo.png" alt="Parke52">
             </a>
             <div class="nav-links">
-                <a href="#experiencia-conectada">Experiencia</a>
-                <a href="#plataforma">Plataforma</a>
-                <a href="#beneficios-gestion">Beneficios</a>
-                <a href="#recorrido">¿Cómo funciona?</a>
-                <a href="#diferenciadores">¿Por qué Parke52?</a>
-                <a href="#contacto-footer">Contacto</a>
+                <a href="#experiencia-conectada">EXPERIENCIA</a>
+                <a href="#plataforma">PLATAFORMA</a>
+                <a href="#beneficios-gestion">BENEFICIOS</a>
+                <a href="#recorrido">¿CÓMO FUNCIONA?</a>
+                <a href="#diferenciadores">¿POR QUÉ PARKE52?</a>
+                <a href="#contacto-footer">CONTACTO</a>
             </div>
         </div>
     </header>
 
-    <main class="main-content">
+    <main>
+        <!-- HERO -->
         <section id="hero-top" class="hero">
-            <div class="container hero-grid">
+            <div class="hero-grid">
                 <div class="hero-left">
                     <div class="hero-text">
                         <h1>
-                            <img src="logosinfondo.png" alt="Parke52" class="hero-title-img"><br>
-                            La plataforma que moderniza la experiencia completa de tu parque de diversiones
+                            <img src="logo2.png" alt="Parke52" class="hero-title-img"><br>
+                            LA PLATAFORMA QUE MODERNIZA LA EXPERIENCIA COMPLETA DE TU PARQUE DE DIVERSIONES
                         </h1>
                         <div class="hero-sub-container">
                             <div class="hero-sub-bar"></div>
@@ -802,16 +708,16 @@
                             </div>
                         </div>
                         <div class="btn-group">
-                            <a href="#contacto-footer" class="btn-primary"><i class="fas fa-calendar-check"></i> Solicitar demo</a>
-                            <a href="#plataforma" class="btn-secondary"><i class="fas fa-rocket"></i> Conocer la plataforma</a>
+                            <a href="#contacto-footer" class="btn-primary"><i class="fas fa-calendar-check"></i> SOLICITAR DEMO</a>
+                            <a href="#plataforma" class="btn-secondary"><i class="fas fa-rocket"></i> CONOCER LA PLATAFORMA</a>
                         </div>
                     </div>
                     <div class="hero-visual">
-                        <div class="badge-icon"><i class="fas fa-tablet-alt"></i><p>Kiosko</p></div>
-                        <div class="badge-icon"><i class="fas fa-mobile-alt"></i><p>App móvil</p></div>
-                        <div class="badge-icon"><i class="fas fa-id-card"></i><p>Tarjeta sin contacto</p></div>
-                        <div class="badge-icon"><i class="fas fa-qrcode"></i><p>QR dinámico</p></div>
-                        <div class="badge-icon"><i class="fas fa-sign-in-alt"></i><p>Validador de entrada</p></div>
+                        <div class="badge-icon"><i class="fas fa-tablet-alt"></i><p>KIOSKO</p></div>
+                        <div class="badge-icon"><i class="fas fa-mobile-alt"></i><p>APP MÓVIL</p></div>
+                        <div class="badge-icon"><i class="fas fa-id-card"></i><p>TARJETA SIN CONTACTO</p></div>
+                        <div class="badge-icon"><i class="fas fa-qrcode"></i><p>QR DINÁMICO</p></div>
+                        <div class="badge-icon"><i class="fas fa-sign-in-alt"></i><p>VALIDADOR DE ENTRADA</p></div>
                     </div>
                 </div>
                 <div class="hero-right">
@@ -820,29 +726,33 @@
             </div>
         </section>
 
-        <!-- Sección 1: Experiencia conectada -->
-        <section id="experiencia-conectada" style="background-color: var(--bg-light);">
+        <div class="checker-divider"></div>
+
+        <!-- EXPERIENCIA CONECTADA -->
+        <section id="experiencia-conectada">
             <div class="container">
                 <div class="title-wrapper">
-                    <h2 class="section-title">Una experiencia conectada de principio a fin</h2>
+                    <h2 class="section-title">UNA EXPERIENCIA CONECTADA DE PRINCIPIO A FIN</h2>
                 </div>
-                <p class="section-sub" style="max-width: 750px;">
+                <p class="section-sub">
                     Compra, recarga, acceso, consumo, beneficios y fidelización en una sola plataforma. Más comodidad para ti, más eficiencia para el parque.
                 </p>
                 <div class="grid-4">
-                    <div class="card-value"><i class="fas fa-credit-card"></i><h3>Compra fácil</h3><p>Recarga créditos y gestiona accesos desde kioskos, taquillas o la app.</p></div>
-                    <div class="card-value"><i class="fas fa-tachometer-alt"></i><h3>Acceso ágil</h3><p>Entradas más fluidas a cada atracción con tarjeta sin contacto o QR dinámico.</p></div>
-                    <div class="card-value"><i class="fas fa-search"></i><h3>Más control</h3><p>Operación centralizada para supervisar ventas, consumos, usuarios y atracciones.</p></div>
-                    <div class="card-value"><i class="fas fa-gem"></i><h3>Más fidelización</h3><p>Cada visita genera valor con puntos, beneficios y recompensas.</p></div>
+                    <div class="card-value"><i class="fas fa-credit-card"></i><h3>COMPRA FÁCIL</h3><p>Recarga créditos y gestiona accesos desde kioskos, taquillas o la app.</p></div>
+                    <div class="card-value"><i class="fas fa-tachometer-alt"></i><h3>ACCESO ÁGIL</h3><p>Entradas más fluidas a cada atracción con tarjeta sin contacto o QR dinámico.</p></div>
+                    <div class="card-value"><i class="fas fa-search"></i><h3>MÁS CONTROL</h3><p>Operación centralizada para supervisar ventas, consumos, usuarios y atracciones.</p></div>
+                    <div class="card-value"><i class="fas fa-gem"></i><h3>MÁS FIDELIZACIÓN</h3><p>Cada visita genera valor con puntos, beneficios y recompensas.</p></div>
                 </div>
             </div>
         </section>
 
-        <!-- Sección 2: Una sola plataforma -->
-        <section id="plataforma" style="background-color: var(--bg-alt);">
+        <div class="checker-divider"></div>
+
+        <!-- PLATAFORMA (carrusel) -->
+        <section id="plataforma">
             <div class="container">
                 <div class="title-wrapper">
-                    <h2 class="section-title">Una sola plataforma, múltiples experiencias</h2>
+                    <h2 class="section-title">UNA SOLA PLATAFORMA, MÚLTIPLES EXPERIENCIAS</h2>
                 </div>
                 <p class="section-sub">Tecnología integrada para que cada punto de contacto sea ágil y memorable.</p>
                 <div id="carousel-wrapper">
@@ -856,37 +766,39 @@
             </div>
         </section>
 
-        <!-- Sección 3: La tecnología también puede sentirse divertida -->
-        <section style="background-color: var(--bg-light);">
+        <div class="checker-divider"></div>
+
+        <!-- TECNOLOGÍA DIVERTIDA -->
+        <section>
             <div class="container">
                 <div class="title-wrapper">
-                    <h2 class="section-title">La tecnología también puede sentirse divertida</h2>
+                    <h2 class="section-title">LA TECNOLOGÍA TAMBIÉN PUEDE SENTIRSE DIVERTIDA</h2>
                 </div>
-                <p class="section-sub" style="max-width: 700px; margin-bottom: 2rem;">
-                    <span class="brand-text">Parke<span class="number">52</span></span> no solo ordena la operación. Eleva tu visita con agilidad, innovación y cuidado, desde el primer contacto hasta cada atracción.
+                <p class="section-sub">
+                    <strong><span class="parke-white">PARKE</span><span class="number-red">52</span></strong> no solo ordena la operación. Eleva tu visita con agilidad, innovación y cuidado, desde el primer contacto hasta cada atracción.
                 </p>
                 <div class="tech-grid">
                     <div class="tech-col">
                         <div class="tech-card">
                             <i class="fas fa-hourglass-half fa-2x"></i>
-                            <h3>Menos filas, más diversión</h3>
+                            <h3>MENOS FILAS, MÁS DIVERSIÓN</h3>
                             <p>Más tiempo disfrutando y menos tiempo esperando.</p>
                         </div>
                         <div class="tech-card">
                             <i class="fas fa-user-friends fa-2x"></i>
-                            <h3>Más libertad para el visitante</h3>
+                            <h3>MÁS LIBERTAD PARA EL VISITANTE</h3>
                             <p>Cada persona o familia administra su experiencia con mayor comodidad.</p>
                         </div>
                     </div>
                     <div class="tech-col">
                         <div class="tech-card">
                             <i class="fas fa-mobile-alt fa-2x"></i>
-                            <h3>Una experiencia moderna</h3>
+                            <h3>UNA EXPERIENCIA MODERNA</h3>
                             <p>Tarjeta sin contacto, app móvil y accesos digitales integrados.</p>
                         </div>
                         <div class="tech-card">
                             <i class="fas fa-shield-alt fa-2x"></i>
-                            <h3>Más confianza</h3>
+                            <h3>MÁS CONFIANZA</h3>
                             <p>Recargas, accesos y consumos gestionados de manera clara.</p>
                         </div>
                     </div>
@@ -894,189 +806,170 @@
             </div>
         </section>
 
-        <!-- Sección 4: Beneficios reales -->
-        <section id="beneficios-gestion" style="background-color: var(--bg-alt);">
+        <div class="checker-divider"></div>
+
+        <!-- BENEFICIOS REALES -->
+        <section id="beneficios-gestion">
             <div class="container">
                 <div class="title-wrapper">
-                    <h2 class="section-title">Beneficios reales para la gestión del parque</h2>
+                    <h2 class="section-title">BENEFICIOS REALES PARA LA GESTIÓN DEL PARQUE</h2>
                 </div>
-                <p class="section-sub" style="max-width: 700px;">
-                    <span class="brand-text">Parke<span class="number">52</span></span> es una solución que potencia cada área del negocio.
+                <p class="section-sub">
+                    <strong><span class="parke-white">PARKE</span><span class="number-red">52</span></strong> es una solución que potencia cada área del negocio.
                 </p>
                 <div class="grid-benefits" style="grid-template-columns: repeat(auto-fit, minmax(210px,1fr));">
-                    <div class="card-value"><i class="fas fa-stopwatch"></i><h3>Agiliza la atención</h3><p>Reduce tiempos en taquilla y mejora el flujo de visitantes.</p></div>
-                    <div class="card-value"><i class="fas fa-coins"></i><h3>Impulsa el consumo</h3><p>Facilita la recarga de créditos y hace más natural el uso de atracciones.</p></div>
-                    <div class="card-value"><i class="fas fa-cloud-upload-alt"></i><h3>Centraliza la operación</h3><p>Una sola plataforma para ventas, accesos, cuentas y control operativo.</p></div>
-                    <div class="card-value"><i class="fas fa-eye"></i><h3>Mejora la visibilidad del negocio</h3><p>Visión clara del comportamiento de visitantes y uso de atracciones.</p></div>
-                    <div class="card-value"><i class="fas fa-handshake"></i><h3>Fortalece la relación con el cliente</h3><p>Conexión continua a través de cuenta, app y beneficios personalizados.</p></div>
+                    <div class="card-value"><i class="fas fa-stopwatch"></i><h3>AGILIZA LA ATENCIÓN</h3><p>Reduce tiempos en taquilla y mejora el flujo de visitantes.</p></div>
+                    <div class="card-value"><i class="fas fa-coins"></i><h3>IMPULSA EL CONSUMO</h3><p>Facilita la recarga de créditos y hace más natural el uso de atracciones.</p></div>
+                    <div class="card-value"><i class="fas fa-cloud-upload-alt"></i><h3>CENTRALIZA LA OPERACIÓN</h3><p>Una sola plataforma para ventas, accesos, cuentas y control operativo.</p></div>
+                    <div class="card-value"><i class="fas fa-eye"></i><h3>MEJORA LA VISIBILIDAD DEL NEGOCIO</h3><p>Visión clara del comportamiento de visitantes y uso de atracciones.</p></div>
+                    <div class="card-value"><i class="fas fa-handshake"></i><h3>FORTALECE LA RELACIÓN CON EL CLIENTE</h3><p>Conexión continua a través de cuenta, app y beneficios personalizados.</p></div>
                 </div>
             </div>
         </section>
 
-        <!-- Sección 5: Así se vive Parke52 (tarjetas con borde superior rojo) -->
-        <section id="recorrido" style="background-color: var(--bg-light);">
+        <div class="checker-divider"></div>
+
+        <!-- RECORRIDO (PASOS) -->
+        <section id="recorrido">
             <div class="container">
                 <div class="title-wrapper">
-                    <h2 class="section-title">
-                        Así se vive <span class="brand-text">Parke<span class="number">52</span></span>
-                    </h2>
+                    <h2 class="section-title">ASÍ SE VIVE <span class="parke-white">PARKE</span><span class="number-red">52</span></h2>
                 </div>
                 <p class="section-sub">Una historia sencilla que transforma la visita en un viaje lleno de emociones.</p>
                 <div class="steps">
-                    <div class="step">
-                        <div class="step-num">1</div>
-                        <h3>Compra o recarga</h3>
-                        <p>Acceso o recarga en taquilla, kiosko o canales habilitados.</p>
-                        <i class="fas fa-shopping-bag fa-lg"></i>
-                    </div>
-                    <div class="step">
-                        <div class="step-num">2</div>
-                        <h3>Accede a tu cuenta</h3>
-                        <p>Con tarjeta o app, consulta saldo y beneficios.</p>
-                        <i class="fas fa-user-check fa-lg"></i>
-                    </div>
-                    <div class="step">
-                        <div class="step-num">3</div>
-                        <h3>Disfruta el parque</h3>
-                        <p>Tarjeta sin contacto o QR para ingresar a atracciones.</p>
-                        <i class="fas fa-tree fa-lg"></i>
-                    </div>
-                    <div class="step">
-                        <div class="step-num">4</div>
-                        <h3>Acumula valor</h3>
-                        <p>Cada consumo suma puntos, descuentos y premios.</p>
-                        <i class="fas fa-coins fa-lg"></i>
-                    </div>
-                    <div class="step">
-                        <div class="step-num">5</div>
-                        <h3>Vuelve con más razones</h3>
-                        <p>Fidelidad y regreso gracias a la experiencia memorable.</p>
-                        <i class="fas fa-redo-alt fa-lg"></i>
-                    </div>
+                    <div class="step"><div class="step-num">1</div><h3>COMPRA O RECARGA</h3><p>Acceso o recarga en taquilla, kiosko o canales habilitados.</p><i class="fas fa-shopping-bag fa-lg"></i></div>
+                    <div class="step"><div class="step-num">2</div><h3>ACCEDE A TU CUENTA</h3><p>Con tarjeta o app, consulta saldo y beneficios.</p><i class="fas fa-user-check fa-lg"></i></div>
+                    <div class="step"><div class="step-num">3</div><h3>DISFRUTA EL PARQUE</h3><p>Tarjeta sin contacto o QR para ingresar a atracciones.</p><i class="fas fa-tree fa-lg"></i></div>
+                    <div class="step"><div class="step-num">4</div><h3>ACUMULA VALOR</h3><p>Cada consumo suma puntos, descuentos y premios.</p><i class="fas fa-coins fa-lg"></i></div>
+                    <div class="step"><div class="step-num">5</div><h3>VUELVE CON MÁS RAZONES</h3><p>Fidelidad y regreso gracias a la experiencia memorable.</p><i class="fas fa-redo-alt fa-lg"></i></div>
                 </div>
             </div>
         </section>
 
-        <!-- Sección 6: Adaptable -->
-        <section style="background-color: var(--bg-alt);">
-            <div class="container adaptable-wrapper">
-                <div class="adaptable-title">
-                    <h2>Una solución adaptable a distintos conceptos de entretenimiento</h2>
+        <div class="checker-divider"></div>
+
+        <!-- ADAPTABLE DOS COLUMNAS -->
+        <section>
+            <div class="container adaptable-two-columns">
+                <div class="adaptable-title-col">
+                    <h2>UNA SOLUCIÓN ADAPTABLE A DISTINTOS CONCEPTOS DE ENTRETENIMIENTO</h2>
                 </div>
-                <div class="adaptable-badges">
+                <div class="adaptable-badges-col">
                     <div class="badge-list">
-                        <span class="badge-type">✅ Parques de diversiones</span>
-                        <span class="badge-type">✅ Parques acuáticos</span>
-                        <span class="badge-type">✅ Karting</span>
-                        <span class="badge-type">✅ Centros recreativos</span>
-                        <span class="badge-type">✅ Experiencias familiares</span>
-                        <span class="badge-type">✅ Atracciones por consumo</span>
+                        <span class="badge-type">✅ PARQUES DE DIVERSIONES</span>
+                        <span class="badge-type">✅ PARQUES ACUÁTICOS</span>
+                        <span class="badge-type">✅ KARTING</span>
+                        <span class="badge-type">✅ CENTROS RECREATIVOS</span>
+                        <span class="badge-type">✅ EXPERIENCIAS FAMILIARES</span>
+                        <span class="badge-type">✅ ATRACCIONES POR CONSUMO</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Sección 7: Diferenciadores -->
-        <section id="diferenciadores" style="background-color: var(--bg-light);">
+        <div class="checker-divider"></div>
+
+        <!-- DIFERENCIADORES -->
+        <section id="diferenciadores">
             <div class="container">
                 <div class="title-wrapper">
-                    <h2 class="section-title">
-                        ¿Por qué <span class="brand-text">Parke<span class="number">52</span></span>?
-                    </h2>
+                    <h2 class="section-title">¿POR QUÉ <span class="parke-white">PARKE</span><span class="number-red">52</span>?</h2>
                 </div>
-                <p style="text-align: center; max-width: 780px; margin: 0 auto 2rem auto; font-size: 1.2rem; font-family: 'Inter', sans-serif;">Porque no es solo un sistema de cobro o de acceso. Es una plataforma que conecta la experiencia del visitante con la operación del parque en una sola propuesta moderna, flexible y lista para crecer.</p>
+                <p style="text-align: center; max-width: 780px; margin: 0 auto 2rem auto; font-size: 1.2rem; color:#ccc; font-family: 'Segoe UI', Roboto, sans-serif;">Porque no es solo un sistema de cobro o de acceso. Es una plataforma que conecta la experiencia del visitante con la operación del parque en una sola propuesta moderna, flexible y lista para crecer.</p>
                 <div class="grid-4">
-                    <div class="card-value"><i class="fas fa-infinity"></i><h3>Experiencia integral</h3><p>Desde la recarga hasta la fidelización.</p></div>
-                    <div class="card-value"><i class="fas fa-gem"></i><h3>Imagen moderna</h3><p>Una solución que transmite innovación desde el primer contacto.</p></div>
-                    <div class="card-value"><i class="fas fa-exchange-alt"></i><h3>Flexibilidad operativa</h3><p>Diferentes canales de atención y acceso en un mismo ecosistema.</p></div>
-                    <div class="card-value"><i class="fas fa-chart-line"></i><h3>Orientado al crecimiento</h3><p>Más control, más eficiencia y más oportunidades para el negocio.</p></div>
+                    <div class="card-value"><i class="fas fa-infinity"></i><h3>EXPERIENCIA INTEGRAL</h3><p>Desde la recarga hasta la fidelización.</p></div>
+                    <div class="card-value"><i class="fas fa-gem"></i><h3>IMAGEN MODERNA</h3><p>Una solución que transmite innovación desde el primer contacto.</p></div>
+                    <div class="card-value"><i class="fas fa-exchange-alt"></i><h3>FLEXIBILIDAD OPERATIVA</h3><p>Diferentes canales de atención y acceso en un mismo ecosistema.</p></div>
+                    <div class="card-value"><i class="fas fa-chart-line"></i><h3>ORIENTADO AL CRECIMIENTO</h3><p>Más control, más eficiencia y más oportunidades para el negocio.</p></div>
                 </div>
-                <div class="footer-quote" style="text-align: center; margin-top: 2rem; font-family: 'Inter', sans-serif;">
-                    <span class="red-bar" style="display: inline-block; width: 4px; height: 1em; background-color: var(--brand-red); margin-right: 0.5rem;"></span>
-                    <span class="brand-text">Parke<span class="number">52</span></span>: Donde la diversión se encuentra con una nueva forma de operar
+                <div style="text-align: center; margin-top: 2rem;">
+                    <span style="display: inline-block; width: 5px; height: 20px; background: var(--rojo-racing); vertical-align: middle;"></span>
+                    <span style="margin-left: 10px; font-weight: bold; font-family: 'Oswald', Impact, sans-serif;"><span class="parke-white">PARKE</span><span class="number-red">52</span>: DONDE LA DIVERSIÓN SE ENCUENTRA CON UNA NUEVA FORMA DE OPERAR</span>
                 </div>
             </div>
         </section>
 
-        <!-- Sección 8 -->
-        <section id="demo" style="background-color: var(--bg-alt);">
+        <div class="checker-divider"></div>
+
+        <!-- CTA FINAL -->
+        <section id="demo">
             <div class="container" style="text-align: center;">
                 <div class="title-wrapper">
-                    <h2 class="section-title">Lleva la experiencia de tu parque a otro nivel</h2>
+                    <h2 class="section-title">LLeva la experiencia de tu parque a otro nivel</h2>
                 </div>
-                <p style="max-width: 650px; margin: 0 auto 2rem auto; font-size: 1.2rem; font-family: 'Inter', sans-serif;">
-                    Descubre cómo <span class="brand-text">Parke<span class="number">52</span></span> puede ayudarte a modernizar la atención, agilizar accesos y ofrecer una experiencia más atractiva para tus visitantes.
+                <p style="max-width: 650px; margin: 0 auto 2rem auto; font-size: 1.2rem; color:#ccc; font-family: 'Segoe UI', Roboto, sans-serif;">
+                    Descubre cómo <strong><span class="parke-white">PARKE</span><span class="number-red">52</span></strong> puede ayudarte a modernizar la atención, agilizar accesos y ofrecer una experiencia más atractiva para tus visitantes.
                 </p>
                 <div class="btn-group" style="justify-content: center;">
-                    <a href="#contacto-footer" class="btn-primary"><i class="fas fa-headset"></i> Solicitar demo</a>
-                    <a href="#contacto-footer" class="btn-secondary"><i class="fas fa-comment-dots"></i> Hablar con nosotros</a>
+                    <a href="#contacto-footer" class="btn-primary"><i class="fas fa-headset"></i> SOLICITAR DEMO</a>
+                    <a href="#contacto-footer" class="btn-secondary"><i class="fas fa-comment-dots"></i> HABLAR CON NOSOTROS</a>
                 </div>
             </div>
         </section>
 
         <footer class="footer" id="contacto-footer">
-            <div class="container">
-                <div class="footer-grid">
-                    <div>
-                        <a href="#hero-top" class="logo-link" style="font-size: 1.8rem; text-decoration: none;">
-                            <img src="logo.png" alt="Parke52" style="height: 45px; width: auto;">
-                        </a>
-                        <p style="max-width: 260px; margin-top: 0.5rem;">La plataforma que moderniza la experiencia completa de parques de diversiones.</p>
+            <div class="footer-grid">
+                <div>
+                    <a href="#hero-top" class="logo-link">
+                        <img src="logo.png" alt="Parke52" style="height: 45px;">
+                    </a>
+                    <p style="max-width: 260px; margin-top: 0.5rem; color:#aaa;">La plataforma que moderniza la experiencia completa de parques de diversiones.</p>
+                </div>
+                <div class="footer-links-columns">
+                    <div class="footer-links-col">
+                        <a href="#experiencia-conectada">EXPERIENCIA</a>
+                        <a href="#plataforma">PLATAFORMA</a>
+                        <a href="#beneficios-gestion">BENEFICIOS</a>
                     </div>
-                    <div class="footer-links-columns">
-                        <div class="footer-links-col">
-                            <a href="#experiencia-conectada">Experiencia</a>
-                            <a href="#plataforma">Plataforma</a>
-                            <a href="#beneficios-gestion">Beneficios</a>
-                        </div>
-                        <div class="footer-links-col">
-                            <a href="#recorrido">¿Cómo funciona?</a>
-                            <a href="#diferenciadores">¿Por qué Parke52?</a>
-                            <a href="#contacto-footer">Contacto</a>
-                        </div>
-                    </div>
-                    <div class="footer-contact">
-                        <p><i class="fas fa-envelope"></i> correo@gmail.com</p>
-                        <p><i class="fab fa-whatsapp"></i> +58 0424 111-11-11</p>
-                        <p><i class="fas fa-globe"></i> www.parke52.com</p>
+                    <div class="footer-links-col">
+                        <a href="#recorrido">¿CÓMO FUNCIONA?</a>
+                        <a href="#diferenciadores">¿POR QUÉ PARKE52?</a>
+                        <a href="#contacto-footer">CONTACTO</a>
                     </div>
                 </div>
-                <hr style="margin: 2rem 0 1rem; border-color:#22262e;">
-                <p style="text-align: center; font-size: 0.85rem;">© 2026 Parke52 – Experiencia inteligente para parques. Menos fricción, más emoción.</p>
+                <div class="footer-contact">
+                    <p><i class="fas fa-envelope"></i> correo@gmail.com</p>
+                    <p><i class="fab fa-whatsapp"></i> +58 0424 111-11-11</p>
+                    <p><i class="fas fa-globe"></i> www.parke52.com</p>
+                </div>
             </div>
+            <hr>
+            <p style="text-align: center; font-size: 0.85rem; color:#666;">© 2026 Parke52 – Experiencia inteligente para parques. Menos fricción, más emoción.</p>
         </footer>
     </main>
 
     <script>
-        // Header auto-hide on scroll
-        let lastScrollTop = 0;
-        const header = document.getElementById('main-header');
-        const scrollThreshold = 50;
-
-        window.addEventListener('scroll', () => {
-            const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
-            if (currentScroll > lastScrollTop && currentScroll > scrollThreshold) {
-                header.classList.add('header-hidden');
-            } else if (currentScroll < lastScrollTop || currentScroll <= 10) {
-                header.classList.remove('header-hidden');
-            }
-            lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+        // Smooth scroll con offset para header fijo
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                // Si es solo "#" o está vacío, no hacer nada
+                if (targetId === '#' || targetId === '') return;
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+                    const headerHeight = document.querySelector('.header').offsetHeight;
+                    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
         });
 
-        // Carrusel
+        // Carrusel (sin interferencia)
         const modules = [
-            { icon: "fas fa-tablet-alt", title: "Kioskos de autopago", text: "Consulta de cuenta, recarga de créditos y pago rápido de forma autónoma." },
-            { icon: "fas fa-store", title: "Venta asistida en taquilla", text: "Herramienta ágil para vender, recargar y asociar tarjetas con soporte en sitio." },
-            { icon: "fas fa-qrcode", title: "Acceso inteligente a atracciones", text: "Validación rápida, segura y ordenada, reduciendo tiempos de espera." },
-            { icon: "fas fa-mobile-alt", title: "App móvil para visitantes", text: "Saldo, beneficios y generación de accesos directamente desde el teléfono." },
-            { icon: "fas fa-id-card", title: "Tarjeta sin contacto y QR", text: "Libertad de movimiento dentro del parque con tarjeta o QR dinámico desde la app." },
-            { icon: "fas fa-star-of-life", title: "Programa de puntos y beneficios", text: "Cada visita suma recompensas, descuentos y experiencias especiales." }
+            { icon: "fas fa-tablet-alt", title: "KIOSKOS DE AUTOPAGO", text: "Consulta de cuenta, recarga de créditos y pago rápido de forma autónoma." },
+            { icon: "fas fa-store", title: "VENTA ASISTIDA EN TAQUILLA", text: "Herramienta ágil para vender, recargar y asociar tarjetas con soporte en sitio." },
+            { icon: "fas fa-qrcode", title: "ACCESO INTELIGENTE A ATRACCIONES", text: "Validación rápida, segura y ordenada, reduciendo tiempos de espera." },
+            { icon: "fas fa-mobile-alt", title: "APP MÓVIL PARA VISITANTES", text: "Saldo, beneficios y generación de accesos directamente desde el teléfono." },
+            { icon: "fas fa-id-card", title: "TARJETA SIN CONTACTO Y QR", text: "Libertad de movimiento dentro del parque con tarjeta o QR dinámico desde la app." },
+            { icon: "fas fa-star-of-life", title: "PROGRAMA DE PUNTOS Y BENEFICIOS", text: "Cada visita suma recompensas, descuentos y experiencias especiales." }
         ];
-
         let currentIndex = 0;
         let autoSlideInterval = null;
         const AUTO_SLIDE_DELAY = 6000;
-
         const carouselCard = document.getElementById('carousel-card');
         const prevBtn = document.getElementById('prevBtn');
         const nextBtn = document.getElementById('nextBtn');
@@ -1084,154 +977,31 @@
 
         function renderCard() {
             const module = modules[currentIndex];
-            carouselCard.innerHTML = `
-                <i class="${module.icon}"></i>
-                <h3>${module.title}</h3>
-                <p>${module.text}</p>
-            `;
+            carouselCard.innerHTML = `<i class="${module.icon}"></i><h3>${module.title}</h3><p>${module.text}</p>`;
             const dots = document.querySelectorAll('.dot');
-            dots.forEach((dot, idx) => {
-                if (idx === currentIndex) dot.classList.add('active');
-                else dot.classList.remove('active');
-            });
+            dots.forEach((dot, idx) => { if (idx === currentIndex) dot.classList.add('active'); else dot.classList.remove('active'); });
         }
-
         function createDots() {
             dotsContainer.innerHTML = '';
             modules.forEach((_, idx) => {
                 const dot = document.createElement('div');
                 dot.classList.add('dot');
                 if (idx === currentIndex) dot.classList.add('active');
-                dot.addEventListener('click', () => {
-                    currentIndex = idx;
-                    renderCard();
-                    resetAutoSlide();
-                });
+                dot.addEventListener('click', () => { currentIndex = idx; renderCard(); resetAutoSlide(); });
                 dotsContainer.appendChild(dot);
             });
         }
-
-        function nextModule() {
-            currentIndex = (currentIndex + 1) % modules.length;
-            renderCard();
-            resetAutoSlide();
+        function nextModule() { currentIndex = (currentIndex + 1) % modules.length; renderCard(); resetAutoSlide(); }
+        function prevModule() { currentIndex = (currentIndex - 1 + modules.length) % modules.length; renderCard(); resetAutoSlide(); }
+        function startAutoSlide() { if (autoSlideInterval) clearInterval(autoSlideInterval); autoSlideInterval = setInterval(() => { nextModule(); }, AUTO_SLIDE_DELAY); }
+        function resetAutoSlide() { if (autoSlideInterval) { clearInterval(autoSlideInterval); startAutoSlide(); } }
+        if(prevBtn && nextBtn) {
+            prevBtn.addEventListener('click', prevModule);
+            nextBtn.addEventListener('click', nextModule);
         }
-
-        function prevModule() {
-            currentIndex = (currentIndex - 1 + modules.length) % modules.length;
-            renderCard();
-            resetAutoSlide();
-        }
-
-        function startAutoSlide() {
-            if (autoSlideInterval) clearInterval(autoSlideInterval);
-            autoSlideInterval = setInterval(() => {
-                nextModule();
-            }, AUTO_SLIDE_DELAY);
-        }
-
-        function resetAutoSlide() {
-            if (autoSlideInterval) {
-                clearInterval(autoSlideInterval);
-                startAutoSlide();
-            }
-        }
-
-        prevBtn.addEventListener('click', prevModule);
-        nextBtn.addEventListener('click', nextModule);
         createDots();
         renderCard();
         startAutoSlide();
-
-        const imagenesPorSeccion = [
-            "imagen-seccion2.png", "imagen-seccion2.png", "imagen-seccion3.png",
-            "imagen-seccion4.png", "imagen-seccion2.png", "imagen-seccion6.png",
-            "imagen-seccion7.png", "imagen-seccion8.png"
-        ];
-
-        const sections = Array.from(document.querySelectorAll('main > section:not(.hero)'));
-
-        function crearImagen(src, top, right, bottom, left, transform) {
-            const div = document.createElement('div');
-            div.className = 'section-img-deco';
-            const img = document.createElement('img');
-            img.src = src;
-            img.alt = "decoración";
-            div.appendChild(img);
-            if (top !== undefined) div.style.top = top;
-            if (right !== undefined) div.style.right = right;
-            if (bottom !== undefined) div.style.bottom = bottom;
-            if (left !== undefined) div.style.left = left;
-            if (transform) div.style.transform = transform;
-            return div;
-        }
-
-        function getOffsetAndRotate() {
-            const isMobile = window.innerWidth <= 768;
-            const offset = isMobile ? '5%' : '25%';
-            const rotate = isMobile ? '2deg' : '5deg';
-            return { offset, rotate };
-        }
-
-        sections.forEach((section, idx) => {
-            if (section.querySelector('.section-img-deco')) return;
-            const imgSrc = imagenesPorSeccion[idx];
-            if (!imgSrc) return;
-            const id = section.id;
-            const { offset, rotate } = getOffsetAndRotate();
-            if (id === 'experiencia-conectada') {
-                const deco1 = crearImagen(imgSrc, undefined, undefined, '0', '0', `translateX(-${offset}) rotate(-${rotate})`);
-                const deco2 = crearImagen(imgSrc, undefined, '0', '0', undefined, `translateX(${offset}) rotate(${rotate})`);
-                section.appendChild(deco1);
-                section.appendChild(deco2);
-            }
-            else if (id === 'plataforma') {
-                const deco = crearImagen(imgSrc, undefined, '0', '0', undefined, `translateX(${offset}) rotate(${rotate})`);
-                section.appendChild(deco);
-            }
-            else if (section.querySelector('.tech-grid') !== null && !id) {
-                const deco = crearImagen(imgSrc, undefined, undefined, '0', '0', `translateX(-${offset}) rotate(-${rotate})`);
-                section.appendChild(deco);
-            }
-            else if (id === 'beneficios-gestion') {
-                const deco = crearImagen(imgSrc, undefined, '0', '0', undefined, `translateX(${offset}) rotate(${rotate})`);
-                section.appendChild(deco);
-            }
-            else if (id === 'recorrido') {
-                const deco1 = crearImagen(imgSrc, '0', undefined, undefined, '0', `translateX(-${offset}) rotate(-${rotate})`);
-                const deco2 = crearImagen(imgSrc, '0', '0', undefined, undefined, `translateX(${offset}) rotate(${rotate})`);
-                section.appendChild(deco1);
-                section.appendChild(deco2);
-            }
-            else if (section.querySelector('.adaptable-wrapper') !== null && !id) {
-                const decoDer = crearImagen(imgSrc, '50%', '0', undefined, undefined, `translate(${offset}, -50%) rotate(${rotate})`);
-                section.appendChild(decoDer);
-            }
-            else if (id === 'diferenciadores') {
-                const deco = crearImagen(imgSrc, '0', undefined, undefined, '0', `translateX(-${offset}) rotate(-${rotate})`);
-                section.appendChild(deco);
-            }
-            else if (id === 'demo') {
-                const decoIzq = crearImagen(imgSrc, '50%', undefined, undefined, '0', `translate(-${offset}, -50%) rotate(-${rotate})`);
-                const decoDer = crearImagen(imgSrc, '50%', '0', undefined, undefined, `translate(${offset}, -50%) rotate(${rotate})`);
-                section.appendChild(decoIzq);
-                section.appendChild(decoDer);
-            }
-            else {
-                const isEven = idx % 2 === 0;
-                if (isEven) {
-                    const deco1 = crearImagen(imgSrc, '0', undefined, undefined, '0', `translateX(-${offset}) rotate(-${rotate})`);
-                    const deco2 = crearImagen(imgSrc, undefined, '0', '0', undefined, `translateX(${offset}) rotate(${rotate})`);
-                    section.appendChild(deco1);
-                    section.appendChild(deco2);
-                } else {
-                    const deco1 = crearImagen(imgSrc, '0', '0', undefined, undefined, `translateX(${offset}) rotate(${rotate})`);
-                    const deco2 = crearImagen(imgSrc, undefined, undefined, '0', '0', `translateX(-${offset}) rotate(-${rotate})`);
-                    section.appendChild(deco1);
-                    section.appendChild(deco2);
-                }
-            }
-        });
     </script>
 </body>
 </html>
